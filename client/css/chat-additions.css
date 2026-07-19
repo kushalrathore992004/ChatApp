@@ -1,0 +1,161 @@
+/* ==========================================================
+   ADDITIONS: Connection requests + media messaging
+   Append this entire block to the end of client/css/chat.css
+   ========================================================== */
+
+.contact-item.no-click {
+  cursor: default;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-small.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-small:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.requests-section-title {
+  padding: 10px 16px 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Badge reused for the Requests tab count, positioned inline next to tab label */
+.tab-btn {
+  position: relative;
+}
+.tab-btn .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.65rem;
+  margin-left: 4px;
+  position: static;
+}
+
+/* ---------- Media messages ---------- */
+.message-bubble-media {
+  padding: 6px;
+  overflow: hidden;
+}
+
+.message-media-image {
+  max-width: 260px;
+  max-height: 320px;
+  border-radius: 8px;
+  display: block;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.message-media-video {
+  max-width: 280px;
+  max-height: 320px;
+  border-radius: 8px;
+  display: block;
+}
+
+.message-media-audio {
+  width: 240px;
+  display: block;
+}
+
+.message-media-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-caption {
+  padding: 4px 6px 2px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+/* ---------- Attachment preview bar (shown above the message input before sending) ---------- */
+.attachment-preview-bar {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.attachment-preview-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-secondary, rgba(0, 0, 0, 0.04));
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+.attachment-preview-item img,
+.attachment-preview-item video {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.attachment-preview-item .attach-icon {
+  font-size: 1.2rem;
+}
+
+.attachment-preview-item .attachment-name {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-preview-item button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 2px 4px;
+}

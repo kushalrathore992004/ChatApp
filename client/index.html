@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ChatApp — Loading...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <script>
+    // Simple client-side redirect gate: if a token exists, go straight to chat,
+    // otherwise send the user to the login page.
+    const token = localStorage.getItem('chatapp_token');
+    window.location.replace(token ? 'chat.html' : 'login.html');
+  </script>
+</body>
+</html>

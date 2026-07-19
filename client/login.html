@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ChatApp</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">💬</div>
+      <h1>ChatApp</h1>
+    </div>
+    <p class="subtitle">Welcome back! Log in to keep the conversation going.</p>
+
+    <div class="auth-alert" id="alertBox"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        <span class="form-error" id="emailError"></span>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+        <span class="form-error" id="passwordError"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+        <span class="btn-text">Log In</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    <p class="auth-footer">Don't have an account? <a href="register.html">Sign up</a></p>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

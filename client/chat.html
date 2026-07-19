@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="app" id="appRoot">
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="logo-icon">💬</div>
+          <span>ChatApp</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
+          <button class="icon-btn" id="notifBtn" title="Notifications">
+            🔔
+            <span class="badge" id="notifBadge" style="display:none;">0</span>
+          </button>
+          <button class="icon-btn" id="profileBtn" title="My Profile">👤</button>
+          <button class="icon-btn" id="logoutBtn" title="Logout">🚪</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search people or messages..." autocomplete="off" />
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="chats">Chats</button>
+        <button class="tab-btn" data-tab="discover">Discover</button>
+        <button class="tab-btn" data-tab="requests">
+          Requests
+          <span class="badge" id="requestsBadge" style="display:none;">0</span>
+        </button>
+        <button class="tab-btn" data-tab="groups">Groups</button>
+        <button class="tab-btn" data-tab="messages">Message Search</button>
+      </div>
+
+      <div class="contact-list" id="contactList">
+        <!-- populated dynamically by chat.js -->
+      </div>
+
+      <div style="padding:12px 16px;border-top:1px solid var(--border-color);">
+        <button class="btn btn-primary btn-block" id="newGroupBtn">+ New Group</button>
+      </div>
+    </aside>
+
+    <!-- ===================== CHAT AREA ===================== -->
+    <main class="chat-area">
+      <div id="noChatSelected" class="empty-state" style="height:100%;">
+        <div class="icon">💬</div>
+        <h3>Select a conversation</h3>
+        <p>Choose a connection from the sidebar to start chatting</p>
+      </div>
+
+      <div id="activeChat" style="display:none; height:100%; display:flex; flex-direction:column;">
+        <div class="chat-header">
+          <button class="icon-btn back-btn" id="backBtn">←</button>
+          <div class="avatar" id="chatAvatar">?</div>
+          <div class="chat-header-info">
+            <div class="name" id="chatName">—</div>
+            <div class="subtext" id="chatSubtext">—</div>
+          </div>
+          <div class="chat-header-actions">
+            <button class="icon-btn" id="chatSearchBtn" title="Search in conversation">🔍</button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer"></div>
+
+        <div class="attachment-preview-bar" id="attachmentPreviewBar" style="display:none;"></div>
+
+        <div class="message-input-bar">
+          <button class="icon-btn" id="attachBtn" title="Attach image, video, or audio">📎</button>
+          <input type="file" id="attachFileInput" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt" hidden />
+
+          <button class="icon-btn" id="emojiBtn" title="Emoji">😊</button>
+          <textarea id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+          <button class="send-btn" id="sendBtn" title="Send">➤</button>
+
+          <div class="emoji-picker" id="emojiPicker"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== PROFILE MODAL ===================== -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>My Profile</h2>
+        <button class="modal-close" data-close="profileModal">✕</button>
+      </div>
+      <div class="profile-avatar-upload">
+        <div class="avatar" id="profileAvatarPreview">?</div>
+        <label class="upload-link" for="avatarFileInput">Change photo</label>
+        <input type="file" id="avatarFileInput" accept="image/*" hidden />
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileUsername">Username</label>
+          <input type="text" id="profileUsername" />
+        </div>
+        <div class="form-group">
+          <label for="profileBio">Bio</label>
+          <textarea class="bio-input" id="profileBio" maxlength="160"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="profileStatus">Status</label>
+          <select id="profileStatus" style="width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--border-color);background:var(--bg-primary);color:var(--text-primary);">
+            <option value="online">Online</option>
+            <option value="away">Away</option>
+            <option value="busy">Busy</option>
+            <option value="offline">Appear Offline</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== NEW GROUP MODAL ===================== -->
+  <div class="modal-overlay" id="groupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Create Group</h2>
+        <button class="modal-close" data-close="groupModal">✕</button>
+      </div>
+      <form id="groupForm">
+        <div class="form-group">
+          <label for="groupName">Group Name</label>
+          <input type="text" id="groupName" required />
+        </div>
+        <div class="form-group">
+          <label>Select Members (connections only)</label>
+          <div class="member-checklist" id="memberChecklist"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Group</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MESSAGE SEARCH MODAL ===================== -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Search Messages</h2>
+        <button class="modal-close" data-close="searchModal">✕</button>
+      </div>
+      <div class="form-group">
+        <input type="text" id="messageSearchInput" placeholder="Type to search across all your messages..." style="width:100%;padding:12px 16px;border-radius:24px;border:1.5px solid var(--border-color);background:var(--bg-primary);color:var(--text-primary);" />
+      </div>
+      <div id="messageSearchResults" style="max-height:320px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Socket.IO client served automatically by the socket.io server at /socket.io/socket.io.js -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
